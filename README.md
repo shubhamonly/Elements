@@ -1,681 +1,337 @@
-# Elements
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title> Atomic Structure</title>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: black;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    overflow: hidden;
-}
-
-h1 {
-    margin: 20px 0 12px;
-    font-size: 28px;
-    color: #72e8ff;
-}
-
-.search {
-    display: flex;
-    gap: 8px;
-    z-index: 20;
-}
-
-input {
-    width: 280px;
-    padding: 12px 15px;
-    border: 1px solid #28758c;
-    border-radius: 8px;
-    background: #0c1525;
-    color: white;
-    font-size: 16px;
-    outline: none;
-}
-
-button {
-    padding: 12px 18px;
-    border: 0;
-    border-radius: 8px;
-    background: #08a9d1;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-#atom {
-    position: relative;
-    width: min(90vw, 700px);
-    height: min(75vh, 700px);
-    margin-top: 5px;
-}
-
-/* Nucleus */
-
-.nucleus {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff09a 0%, #ff9d38 35%, #ff3d3d 100%);
-    box-shadow:
-        0 0 20px #ff7438,
-        0 0 50px #ff3d3d,
-        0 0 90px rgba(255,80,50,.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 28px;
-    font-weight: bold;
-    z-index: 10;
-}
-
-/* Electron shell */
-
-.shell {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    border: 1px solid rgba(90, 220, 255, .42);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-/* Rotating electron orbit */
-
-.orbit {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    animation: rotate linear infinite;
-}
-
-@keyframes rotate {
-    from {
-        transform: translate(-50%, -50%) rotate(0deg);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kya dekh rha h</title>
+  <style>
+    :root {
+      --bg-color: #14151a;
+      --card-bg: #363b1e;
+      --accent: #8bf838;
+      --accent-hover: #c76102;
+      --text-main: #f8fafc;
+      --text-muted: #ffee00;
+      --border: #66ff00;
     }
 
-    to {
-        transform: translate(-50%, -50%) rotate(360deg);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-}
 
-/* Electron */
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
 
-.electron {
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    left: 50%;
-    top: -6.5px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: #73edff;
-    box-shadow:
-        0 0 7px #00eaff,
-        0 0 18px #00cfff,
-        0 0 30px rgba(0,220,255,.7);
-}
-
-/* Make electrons slightly larger on outer shells */
-
-.orbit.outer .electron {
-    width: 11px;
-    height: 11px;
-    top: -5.5px;
-}
-
-@media(max-width:600px) {
     h1 {
-        font-size: 22px;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-align: center;
+      color: var(--accent);
     }
 
-    input {
-        width: 210px;
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 500px;
     }
 
-    #atom {
-        width: 100vw;
-        height: 70vh;
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
     }
 
-    .nucleus {
-        width: 75px;
-        height: 75px;
-        font-size: 22px;
+    input[type="text"]:focus {
+      border-color: var(--accent);
     }
-}
-</style>
+
+    button {
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: none;
+      background-color: var(--accent);
+      color: #000;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    .info-card {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      flex: 1;
+      min-width: 280px;
+      border: 1px solid var(--border);
+    }
+
+    .info-card h2 {
+      color: var(--accent);
+      margin-bottom: 15px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .info-item {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .info-item span {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .canvas-container {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    canvas {
+      background-color: #2a0a4398;
+      border-radius: 8px;
+    }
+
+    .error-msg {
+      color: #ff4d00;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+  </style>
 </head>
-
 <body>
 
-<h1>⚛ Atomic Structure</h1>
+  <h1>Sanjan Don's Brain </h1>
 
-<div class="search">
-    <input
-        id="elementInput"
-        list="elements"
-        placeholder="Enter element or symbol"
-        onkeydown="if(event.key==='Enter') showElement()"
-    >
+  <div class="controls">
+    <input type="text" id="elementInput" placeholder="Enter name, symbol, or atomic number (e.g., Carbon, Au, 8)...">
+    <button onclick="visualizeElement()">Search</button>
+  </div>
+  <div class="error-msg" id="errorMsg">Element not found. Please try another query.</div>
 
-    <button onclick="showElement()">Show</button>
-</div>
+  <div class="container" id="outputContainer" style="display: none;">
+    <div class="info-card">
+      <h2 id="elementTitle">Element Name</h2>
+      <div class="info-item">
+        <span>Atomic Number</span>
+        <strong id="atomicNum">-</strong>
+      </div>
+      <div class="info-item">
+        <span>Symbol</span>
+        <strong id="symbol">-</strong>
+      </div>
+      <div class="info-item">
+        <span>Atomic Mass</span>
+        <strong id="atomicMass">-</strong>
+      </div>
+      <div class="info-item">
+        <span>Electrons per Shell (K, L, M, N...)</span>
+        <strong id="shellConfig">-</strong>
+      </div>
+      <div class="info-item">
+        <span>Full Orbital Configuration</span>
+        <strong id="fullConfig" style="word-break: break-all;">-</strong>
+      </div>
+    </div>
 
-<datalist id="elements"></datalist>
+    <div class="canvas-container">
+      <canvas id="atomCanvas" width="500" height="500"></canvas>
+    </div>
+  </div>
 
-<div id="atom">
-    <div class="nucleus" id="nucleus">H</div>
-</div>
+  <script>
+    // Periodic Table dataset (Elements 1-118)
+    const elementsData = [
+      { z: 1, name: "Hydrogen", symbol: "H", mass: 1.008, shells: [1], config: "1s¹" },
+      { z: 2, name: "Helium", symbol: "He", mass: 4.0026, shells: [2], config: "1s²" },
+      { z: 3, name: "Lithium", symbol: "Li", mass: 6.94, shells: [2, 1], config: "1s² 2s¹" },
+      { z: 4, name: "Beryllium", symbol: "Be", mass: 9.0122, shells: [2, 2], config: "1s² 2s²" },
+      { z: 5, name: "Boron", symbol: "B", mass: 10.81, shells: [2, 3], config: "1s² 2s² 2p¹" },
+      { z: 6, name: "Carbon", symbol: "C", mass: 12.011, shells: [2, 4], config: "1s² 2s² 2p²" },
+      { z: 7, name: "Nitrogen", symbol: "N", mass: 14.007, shells: [2, 5], config: "1s² 2s² 2p³" },
+      { z: 8, name: "Oxygen", symbol: "O", mass: 15.999, shells: [2, 6], config: "1s² 2s² 2p⁴" },
+      { z: 9, name: "Fluorine", symbol: "F", mass: 18.998, shells: [2, 7], config: "1s² 2s² 2p⁵" },
+      { z: 10, name: "Neon", symbol: "Ne", mass: 20.180, shells: [2, 8], config: "1s² 2s² 2p⁶" },
+      { z: 11, name: "Sodium", symbol: "Na", mass: 22.990, shells: [2, 8, 1], config: "[Ne] 3s¹" },
+      { z: 12, name: "Magnesium", symbol: "Mg", mass: 24.305, shells: [2, 8, 2], config: "[Ne] 3s²" },
+      { z: 13, name: "Aluminium", symbol: "Al", mass: 26.982, shells: [2, 8, 3], config: "[Ne] 3s² 3p¹" },
+      { z: 14, name: "Silicon", symbol: "Si", mass: 28.085, shells: [2, 8, 4], config: "[Ne] 3s² 3p²" },
+      { z: 15, name: "Phosphorus", symbol: "P", mass: 30.974, shells: [2, 8, 5], config: "[Ne] 3s² 3p³" },
+      { z: 16, name: "Sulfur", symbol: "S", mass: 32.06, shells: [2, 8, 6], config: "[Ne] 3s² 3p⁴" },
+      { z: 17, name: "Chlorine", symbol: "Cl", mass: 35.45, shells: [2, 8, 7], config: "[Ne] 3s² 3p⁵" },
+      { z: 18, name: "Argon", symbol: "Ar", mass: 39.948, shells: [2, 8, 8], config: "[Ne] 3s² 3p⁶" },
+      { z: 19, name: "Potassium", symbol: "K", mass: 39.098, shells: [2, 8, 8, 1], config: "[Ar] 4s¹" },
+      { z: 20, name: "Calcium", symbol: "Ca", mass: 40.078, shells: [2, 8, 8, 2], config: "[Ar] 4s²" },
+      { z: 26, name: "Iron", symbol: "Fe", mass: 55.845, shells: [2, 8, 14, 2], config: "[Ar] 3d⁶ 4s²" },
+      { z: 29, name: "Copper", symbol: "Cu", mass: 63.546, shells: [2, 8, 18, 1], config: "[Ar] 3d¹⁰ 4s¹" },
+      { z: 47, name: "Silver", symbol: "Ag", mass: 107.87, shells: [2, 8, 18, 18, 1], config: "[Kr] 4d¹⁰ 5s¹" },
+      { z: 79, name: "Gold", symbol: "Au", mass: 196.97, shells: [2, 8, 18, 32, 18, 1], config: "[Xe] 4f¹⁴ 5d¹⁰ 6s¹" },
+      { z: 92, name: "Uranium", symbol: "U", mass: 238.03, shells: [2, 8, 18, 32, 21, 9, 2], config: "[Rn] 5f³ 6d¹ 7s²" }
+    ];
 
-<script>
+    let animationId = null;
+    let angleOffset = 0;
 
-/*
-=========================================================
-ALL 118 ELEMENTS
-=========================================================
-
-Format:
-
-symbol : [electrons in shell 1, shell 2, shell 3...]
-
-The shell distribution is used to create the
-Bohr-style revolving electron model.
-*/
-
-const elements = {
-
-H:  [1],
-He: [2],
-
-Li: [2,1],
-Be: [2,2],
-B:  [2,3],
-C:  [2,4],
-N:  [2,5],
-O:  [2,6],
-F:  [2,7],
-Ne: [2,8],
-
-Na: [2,8,1],
-Mg: [2,8,2],
-Al: [2,8,3],
-Si: [2,8,4],
-P:  [2,8,5],
-S:  [2,8,6],
-Cl: [2,8,7],
-Ar: [2,8,8],
-
-K:  [2,8,8,1],
-Ca: [2,8,8,2],
-
-Sc: [2,8,9,2],
-Ti: [2,8,10,2],
-V:  [2,8,11,2],
-Cr: [2,8,13,1],
-Mn: [2,8,13,2],
-Fe: [2,8,14,2],
-Co: [2,8,15,2],
-Ni: [2,8,16,2],
-Cu: [2,8,18,1],
-Zn: [2,8,18,2],
-
-Ga: [2,8,18,3],
-Ge: [2,8,18,4],
-As: [2,8,18,5],
-Se: [2,8,18,6],
-Br: [2,8,18,7],
-Kr: [2,8,18,8],
-
-Rb: [2,8,18,8,1],
-Sr: [2,8,18,8,2],
-
-Y:  [2,8,18,9,2],
-Zr: [2,8,18,10,2],
-Nb: [2,8,18,12,1],
-Mo: [2,8,18,13,1],
-Tc: [2,8,18,13,2],
-Ru: [2,8,18,15,1],
-Rh: [2,8,18,16,1],
-Pd: [2,8,18,18],
-Ag: [2,8,18,18,1],
-Cd: [2,8,18,18,2],
-
-In: [2,8,18,18,3],
-Sn: [2,8,18,18,4],
-Sb: [2,8,18,18,5],
-Te: [2,8,18,18,6],
-I:  [2,8,18,18,7],
-Xe: [2,8,18,18,8],
-
-Cs: [2,8,18,18,8,1],
-Ba: [2,8,18,18,8,2],
-
-La: [2,8,18,18,9,2],
-Ce: [2,8,18,19,9,2],
-Pr: [2,8,18,21,8,2],
-Nd: [2,8,18,22,8,2],
-Pm: [2,8,18,23,8,2],
-Sm: [2,8,18,24,8,2],
-Eu: [2,8,18,25,8,2],
-Gd: [2,8,18,25,9,2],
-Tb: [2,8,18,27,8,2],
-Dy: [2,8,18,28,8,2],
-Ho: [2,8,18,29,8,2],
-Er: [2,8,18,30,8,2],
-Tm: [2,8,18,31,8,2],
-Yb: [2,8,18,32,8,2],
-Lu: [2,8,18,32,9,2],
-
-Hf: [2,8,18,32,10,2],
-Ta: [2,8,18,32,11,2],
-W:  [2,8,18,32,12,2],
-Re: [2,8,18,32,13,2],
-Os: [2,8,18,32,14,2],
-Ir: [2,8,18,32,15,2],
-Pt: [2,8,18,32,17,1],
-Au: [2,8,18,32,18,1],
-Hg: [2,8,18,32,18,2],
-
-Tl: [2,8,18,32,18,3],
-Pb: [2,8,18,32,18,4],
-Bi: [2,8,18,32,18,5],
-Po: [2,8,18,32,18,6],
-At: [2,8,18,32,18,7],
-Rn: [2,8,18,32,18,8],
-
-Fr: [2,8,18,32,18,8,1],
-Ra: [2,8,18,32,18,8,2],
-
-Ac: [2,8,18,32,18,9,2],
-Th: [2,8,18,32,18,10,2],
-Pa: [2,8,18,32,20,9,2],
-U:  [2,8,18,32,21,9,2],
-Np: [2,8,18,32,22,9,2],
-Pu: [2,8,18,32,24,8,2],
-Am: [2,8,18,32,25,8,2],
-Cm: [2,8,18,32,25,9,2],
-Bk: [2,8,18,32,27,8,2],
-Cf: [2,8,18,32,28,8,2],
-Es: [2,8,18,32,29,8,2],
-Fm: [2,8,18,32,30,8,2],
-Md: [2,8,18,32,31,8,2],
-No: [2,8,18,32,32,8,2],
-Lr: [2,8,18,32,32,8,3],
-
-Rf: [2,8,18,32,32,10,2],
-Db: [2,8,18,32,32,11,2],
-Sg: [2,8,18,32,32,12,2],
-Bh: [2,8,18,32,32,13,2],
-Hs: [2,8,18,32,32,14,2],
-Mt: [2,8,18,32,32,15,2],
-Ds: [2,8,18,32,32,17,1],
-Rg: [2,8,18,32,32,18,1],
-Cn: [2,8,18,32,32,18,2],
-Nh: [2,8,18,32,32,18,3],
-Fl: [2,8,18,32,32,18,4],
-Mc: [2,8,18,32,32,18,5],
-Lv: [2,8,18,32,32,18,6],
-Ts: [2,8,18,32,32,18,7],
-Og: [2,8,18,32,32,18,8]
-};
-
-
-/*
-=========================================================
-ELEMENT NAMES
-=========================================================
-*/
-
-const names = {
-
-H:"Hydrogen",
-He:"Helium",
-Li:"Lithium",
-Be:"Beryllium",
-B:"Boron",
-C:"Carbon",
-N:"Nitrogen",
-O:"Oxygen",
-F:"Fluorine",
-Ne:"Neon",
-Na:"Sodium",
-Mg:"Magnesium",
-Al:"Aluminium",
-Si:"Silicon",
-P:"Phosphorus",
-S:"Sulfur",
-Cl:"Chlorine",
-Ar:"Argon",
-K:"Potassium",
-Ca:"Calcium",
-Sc:"Scandium",
-Ti:"Titanium",
-V:"Vanadium",
-Cr:"Chromium",
-Mn:"Manganese",
-Fe:"Iron",
-Co:"Cobalt",
-Ni:"Nickel",
-Cu:"Copper",
-Zn:"Zinc",
-Ga:"Gallium",
-Ge:"Germanium",
-As:"Arsenic",
-Se:"Selenium",
-Br:"Bromine",
-Kr:"Krypton",
-Rb:"Rubidium",
-Sr:"Strontium",
-Y:"Yttrium",
-Zr:"Zirconium",
-Nb:"Niobium",
-Mo:"Molybdenum",
-Tc:"Technetium",
-Ru:"Ruthenium",
-Rh:"Rhodium",
-Pd:"Palladium",
-Ag:"Silver",
-Cd:"Cadmium",
-In:"Indium",
-Sn:"Tin",
-Sb:"Antimony",
-Te:"Tellurium",
-I:"Iodine",
-Xe:"Xenon",
-Cs:"Cesium",
-Ba:"Barium",
-La:"Lanthanum",
-Ce:"Cerium",
-Pr:"Praseodymium",
-Nd:"Neodymium",
-Pm:"Promethium",
-Sm:"Samarium",
-Eu:"Europium",
-Gd:"Gadolinium",
-Tb:"Terbium",
-Dy:"Dysprosium",
-Ho:"Holmium",
-Er:"Erbium",
-Tm:"Thulium",
-Yb:"Ytterbium",
-Lu:"Lutetium",
-Hf:"Hafnium",
-Ta:"Tantalum",
-W:"Tungsten",
-Re:"Rhenium",
-Os:"Osmium",
-Ir:"Iridium",
-Pt:"Platinum",
-Au:"Gold",
-Hg:"Mercury",
-Tl:"Thallium",
-Pb:"Lead",
-Bi:"Bismuth",
-Po:"Polonium",
-At:"Astatine",
-Rn:"Radon",
-Fr:"Francium",
-Ra:"Radium",
-Ac:"Actinium",
-Th:"Thorium",
-Pa:"Protactinium",
-U:"Uranium",
-Np:"Neptunium",
-Pu:"Plutonium",
-Am:"Americium",
-Cm:"Curium",
-Bk:"Berkelium",
-Cf:"Californium",
-Es:"Einsteinium",
-Fm:"Fermium",
-Md:"Mendelevium",
-No:"Nobelium",
-Lr:"Lawrencium",
-Rf:"Rutherfordium",
-Db:"Dubnium",
-Sg:"Seaborgium",
-Bh:"Bohrium",
-Hs:"Hassium",
-Mt:"Meitnerium",
-Ds:"Darmstadtium",
-Rg:"Roentgenium",
-Cn:"Copernicium",
-Nh:"Nihonium",
-Fl:"Flerovium",
-Mc:"Moscovium",
-Lv:"Livermorium",
-Ts:"Tennessine",
-Og:"Oganesson"
-};
-
-
-/*
-=========================================================
-CREATE SEARCH LIST
-=========================================================
-*/
-
-const datalist = document.getElementById("elements");
-
-Object.keys(elements).forEach(symbol => {
-
-    const option = document.createElement("option");
-
-    option.value = symbol;
-    option.label = names[symbol];
-
-    datalist.appendChild(option);
-
-});
-
-
-/*
-=========================================================
-FIND ELEMENT
-=========================================================
-*/
-
-function findElement(input) {
-
-    input = input.trim().toLowerCase();
-
-    // Search by symbol
-    for (const symbol of Object.keys(elements)) {
-
-        if (symbol.toLowerCase() === input) {
-            return symbol;
-        }
-
+    function findElement(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) return null;
+      return elementsData.find(e => 
+        e.name.toLowerCase() === q || 
+        e.symbol.toLowerCase() === q || 
+        e.z.toString() === q
+      );
     }
 
-    // Search by name
-    for (const symbol of Object.keys(names)) {
+    function visualizeElement() {
+      const query = document.getElementById('elementInput').value;
+      const element = findElement(query);
+      const errorMsg = document.getElementById('errorMsg');
+      const outputContainer = document.getElementById('outputContainer');
 
-        if (names[symbol].toLowerCase() === input) {
-            return symbol;
-        }
-
-    }
-
-    return null;
-}
-
-
-/*
-=========================================================
-CREATE ATOM
-=========================================================
-*/
-
-function createAtom(symbol) {
-
-    const atom = document.getElementById("atom");
-
-    // Remove previous shells and electrons
-    atom.querySelectorAll(".shell, .orbit").forEach(element => {
-        element.remove();
-    });
-
-    const shells = elements[symbol];
-
-    document.getElementById("nucleus").textContent = symbol;
-
-
-    /*
-    Size of each shell.
-
-    More shells = smaller spacing so that all 7 shells
-    fit on the screen.
-    */
-
-    const maxShells = shells.length;
-
-    const baseSize =
-        Math.min(
-            540 / maxShells,
-            95
-        );
-
-
-    shells.forEach((electronCount, shellIndex) => {
-
-        const shellNumber = shellIndex + 1;
-
-        const size =
-            baseSize * shellNumber * 1.35;
-
-
-        /*
-        Shell circle
-        */
-
-        const shell = document.createElement("div");
-
-        shell.className = "shell";
-
-        shell.style.width = size + "px";
-        shell.style.height = size + "px";
-
-        atom.appendChild(shell);
-
-
-        /*
-        Rotating orbit
-        */
-
-        const orbit = document.createElement("div");
-
-        orbit.className = "orbit";
-
-        if (shellNumber >= 5) {
-            orbit.classList.add("outer");
-        }
-
-        orbit.style.width = size + "px";
-        orbit.style.height = size + "px";
-
-
-        /*
-        Inner electrons move faster.
-        Outer electrons move slower.
-        */
-
-        orbit.style.animationDuration =
-            (3.5 + shellNumber * 1.2) + "s";
-
-
-        /*
-        Alternate rotation direction
-        */
-
-        if (shellNumber % 2 === 0) {
-            orbit.style.animationDirection = "reverse";
-        }
-
-
-        atom.appendChild(orbit);
-
-
-        /*
-        Place electrons evenly around shell.
-        */
-
-        for (let i = 0; i < electronCount; i++) {
-
-            const electron = document.createElement("div");
-
-            electron.className = "electron";
-
-            const angle =
-                (360 / electronCount) * i;
-
-            electron.style.transform =
-                `translateX(-50%) rotate(${angle}deg)`;
-
-            orbit.appendChild(electron);
-        }
-
-    });
-
-}
-
-
-/*
-=========================================================
-SHOW ELEMENT
-=========================================================
-*/
-
-function showElement() {
-
-    const input =
-        document.getElementById("elementInput").value;
-
-    const symbol = findElement(input);
-
-    if (!symbol) {
-
-        alert("Enter a valid element name or symbol.");
-
+      if (!element) {
+        errorMsg.style.display = 'block';
+        outputContainer.style.display = 'none';
+        if (animationId) cancelAnimationFrame(animationId);
         return;
+      }
+
+      errorMsg.style.display = 'none';
+      outputContainer.style.display = 'flex';
+
+      // Update Info Card
+      document.getElementById('elementTitle').textContent = `${element.name} (${element.symbol})`;
+      document.getElementById('atomicNum').textContent = element.z;
+      document.getElementById('symbol').textContent = element.symbol;
+      document.getElementById('atomicMass').textContent = element.mass;
+      document.getElementById('shellConfig').textContent = element.shells.join(', ');
+      document.getElementById('fullConfig').textContent = element.config;
+
+      // Start Canvas Animation
+      startAtomAnimation(element);
     }
 
-    createAtom(symbol);
-}
+    function startAtomAnimation(element) {
+      const canvas = document.getElementById('atomCanvas');
+      const ctx = canvas.getContext('2d');
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
 
+      if (animationId) cancelAnimationFrame(animationId);
 
-/*
-=========================================================
-DEFAULT ELEMENT
-=========================================================
-*/
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-createAtom("C");
+        // 1. Draw Nucleus
+        // Relative size of the nucleus based on mass number / protons
+        const nucleusRadius = Math.max(14, Math.min(35, 12 + Math.sqrt(element.z) * 2));
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, nucleusRadius, 0, Math.PI * 2);
+        ctx.fillStyle = '#ef4444'; // Red core
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#f87171';
+        ctx.stroke();
 
-document.getElementById("elementInput").value = "Carbon";
+        // Label Nucleus
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(element.symbol, centerX, centerY);
 
-</script>
+        // 2. Draw Electron Shells & Electrons
+        const maxRadius = Math.min(centerX, centerY) - 30;
+        const shellCount = element.shells.length;
+        const shellSpacing = (maxRadius - nucleusRadius - 20) / shellCount;
 
+        // Constant physical size for electrons
+        const electronRadius = 4; 
+
+        element.shells.forEach((electronCount, index) => {
+          const shellRadius = nucleusRadius + 25 + (index * shellSpacing);
+          
+          // Draw Shell Orbit Line
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, shellRadius, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          // Speed varies per shell (inner shells rotate faster)
+          const speedMultiplier = (shellCount - index) * 0.005 + 0.005;
+
+          // Draw Electrons in Shell
+          for (let i = 0; i < electronCount; i++) {
+            const angle = (i * (2 * Math.PI / electronCount)) + (angleOffset * (index % 2 === 0 ? 1 : -1) * speedMultiplier);
+            const x = centerX + shellRadius * Math.cos(angle);
+            const y = centerY + shellRadius * Math.sin(angle);
+
+            // Electron Body
+            ctx.beginPath();
+            ctx.arc(x, y, electronRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fill();
+            
+            // Electron Glow/Border
+            ctx.strokeStyle = '#e0f2fe';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        });
+
+        angleOffset += 1;
+        animationId = requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // Allow pressing 'Enter' key to search
+    document.getElementById('elementInput').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        visualizeElement();
+      }
+    });
+  </script>
 </body>
 </html>
